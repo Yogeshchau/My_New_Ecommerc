@@ -1,0 +1,63 @@
+﻿@model My_New_Ecommerc.Product
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+<div>
+    <h1 style="text-align:center" class="text-primary">Product Details</h1>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.ProductName) :    @Html.DisplayFor(model => model.ProductName)
+        </dt>
+
+      
+        <dt>
+            @Html.DisplayNameFor(model => model.ProductCompany) :  @Html.DisplayFor(model => model.ProductCompany)
+        </dt>
+
+       
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ProductDescriptioon) : @Html.DisplayFor(model => model.ProductDescriptioon)
+        </dt>
+
+       
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ProductColour) :  @Html.DisplayFor(model => model.ProductColour)
+        </dt>
+
+       
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ProductPostedDate) : @Html.DisplayFor(model => model.ProductPostedDate)
+        </dt>
+
+      
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ProductQuentity) : @Html.DisplayFor(model => model.ProductQuentity)
+        </dt>
+
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ImageName) : @Html.DisplayFor(model => model.ImageName)
+        </dt>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ProductPrice) : @Html.DisplayFor(model => model.ProductPrice)
+        </dt>
+
+       
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.ProductId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

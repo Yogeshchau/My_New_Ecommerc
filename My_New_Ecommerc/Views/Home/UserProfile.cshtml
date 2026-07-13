@@ -1,0 +1,119 @@
+﻿@model IEnumerable<My_New_Ecommerc.UserDetail>
+
+@{
+    ViewBag.Title = "UserProfile";
+    Layout = "~/Views/Shared/_LayoutForUserPannal.cshtml";
+}
+
+@*@foreach (var item in Model)*@
+
+
+    <div class="container mt-5">
+
+
+        @if (Model != null && Model.Any())
+        {
+            foreach (var item in Model)
+            {
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h4>@item.Name's Profile</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <img src="https://cdn-icons-png.flaticon.com/512/6176/6176506.png" class="img-fluid rounded-circle" alt="Profile Image">
+                            </div>
+                            <div class="col-md-9">
+                                <h5 class="card-title">Personal Details</h5>
+                                <ul class="list-unstyled">
+                                    <li><strong>Name:</strong> @item.Name</li>
+                                    <li><strong>Email:</strong> @item.Email</li>
+                                    <li><strong>Address:</strong> @item.Address</li>
+                                    <li><strong>Pincode:</strong> @item.Pincode</li>
+                                    <li><strong>Primary Mobile:</strong> @item.PrimaryMobile</li>
+                                    <li><strong>Secondary Mobile:</strong> @item.SecondaryMobile</li>
+                                </ul>
+
+                                <div class="mt-3 text-center" style="text-align:center; height: 60px; width: 100px;">
+                                    @Html.ActionLink("Edit", "userProfileEdit", new { id = item.UserId }, new { @class = "btn btn-primary btn-lg text-center" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="alert alert-warning text-center">
+                No profiles found.
+            </div>
+        }
+    </div>
+
+
+@*<table class="table">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.UserId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Name) :  @Html.DisplayFor(modelItem => item.Name) <br /><br />
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Email) :  @Html.DisplayFor(modelItem => item.Email)<br /><br />
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Password) :  @Html.DisplayFor(modelItem => item.Password)<br /><br />
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Address)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Pincode)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PrimaryMobile)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SecondaryMobile)
+            </th>
+            <th></th>
+        </tr>
+
+
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.UserId)
+            </td>
+            <td>
+
+            </td>
+            <td>
+
+            </td>
+            <td>
+
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Address)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Pincode)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PrimaryMobile)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SecondaryMobile)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
+                @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
+                @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
+            </td>
+        </tr>
+
+
+    </table>*@

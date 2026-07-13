@@ -1,0 +1,91 @@
+﻿@model IEnumerable<My_New_Ecommerc.Product>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutForUserPannal.cshtml";
+}
+
+ 
+
+
+<div style="height:100%;width:100% ; margin-top:20px">
+    <div id="carouselExampleIndicators" class="carousel slide">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="~/Images/Slider hd 3.jpg" height="450px" ;width="100%" ; class="d-block w-100" alt="...">
+            </div>
+            <div class="carousel-item">
+                <img src="~/Images/Slider hd 2.jpg" height="450px" ;width="100%" ; class="d-block w-100" alt="...">
+            </div>
+            <div class="carousel-item">
+                <img src="~/Images/Slider hd 1.jpg" height="450px" ;width="100%" ; class="d-block w-100" alt="...">
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+    <!--Product section-->
+
+    <div class="row mt-4" style="margin-left:15px;">
+        @foreach (var item in Model)
+        {
+            <div class="card" style="width: 18rem; margin-left: 30px; margin-bottom: 25px">
+                <img src="~/ProductImage/@item.ImageName" height="200" ;width="100" class="card-img-top" alt="...">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">@item.ProductName</h5>
+                    <dl class="dl-horizontal">
+
+                        <dt>
+                            ProductCompany : @item.ProductCompany
+                        </dt>
+
+                        @*<dt>
+                                ProductDescriptioon : @item.ProductDescriptioon
+                            </dt>*@
+
+                        <dt>
+                            ProductColour :  @item.ProductColour
+                        </dt>
+
+
+
+                        @*<dt>
+                                ProductPostedDate : @item.ProductPostedDate)
+                            </dt>*@
+
+
+
+                        <dt>
+                            ProductQuentity : @item.ProductQuantity
+                        </dt>
+
+
+                        @*<dt>
+                                @Html.DisplayNameFor(model => model.ImageName) : @Html.DisplayFor(model => model.ImageName)
+                            </dt>*@
+
+                        <dt>
+                            ProductPrice : @item.ProductPrice
+                        </dt>
+
+
+
+                    </dl>
+                    <a href="/Home/ProductBuy/@item.ProductId" class="btn btn-primary">Buy Now</a>
+                    <a href="/Home/AddToCard/@item.ProductId" class="btn btn-primary">Add to Cart</a>
+                </div>
+            </div>
+
+        }
+    </div>
+

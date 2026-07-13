@@ -1,0 +1,73 @@
+﻿@model IEnumerable<My_New_Ecommerc.Product>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<h3 style="text-align:center" class="text-primary">Admin DashBord</h3>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.ProductName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ProductCompany)
+        </th>
+        @*<th>
+            @Html.DisplayNameFor(model => model.ProductDescriptioon)
+        </th>*@
+        <th>
+            @Html.DisplayNameFor(model => model.ProductColour)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ProductPostedDate)
+        </th>
+        @*<th>
+            @Html.DisplayNameFor(model => model.ProductQuentity)
+        </th>*@
+        <th>
+            @Html.DisplayNameFor(model => model.ImageName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ProductPrice)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.ProductName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.ProductCompany)
+        </td>
+        @*<td>
+            @Html.DisplayFor(modelItem => item.ProductDescriptioon)
+        </td>*@
+        <td>
+            @Html.DisplayFor(modelItem => item.ProductColour)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.ProductPostedDate)
+        </td>
+        @*<td>
+            @Html.DisplayFor(modelItem => item.ProductQuentity)
+        </td>*@
+        <td>
+            @Html.DisplayFor(modelItem => item.ImageName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.ProductPrice)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.ProductId },new { @class = "btn btn-outline-primary" }) |
+            @Html.ActionLink("Details", "Details", new { id=item.ProductId },new { @class = "btn btn-outline-primary" }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.ProductId }, new {@class = "btn btn-outline-primary"})
+        </td>
+    </tr>
+}
+
+</table>

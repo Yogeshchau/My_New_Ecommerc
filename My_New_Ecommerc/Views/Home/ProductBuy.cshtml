@@ -1,0 +1,129 @@
+﻿@model My_New_Ecommerc.Models.ProductBuy
+
+@{
+    ViewBag.Title = "ProductBuy";
+    Layout = "~/Views/Shared/_LayoutForUserPannal.cshtml"; }
+
+
+
+<div>
+    <h1 style="text-align:center" class="text-primary">Hello @Model.Name</h1>
+</div>
+<div>
+
+    <img src="~/ProductImage/@Html.DisplayFor(model => model.ImageName)" height="250" style="width: 300px;" class="card-img-top img-fluid" alt="Image Not Load" />
+</div>
+
+<div class="accordion accordion-flush" id="accordionFlushExample">
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
+                <h3> Product Details</h3>
+            </button>
+        </h2>
+        <div id="flush-collapseOne" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+            <div class="accordion-body">
+                <dl class="dl-horizontal">
+                    <dt>
+                        @Html.DisplayNameFor(model => model.ProductName) :  @Html.DisplayFor(model => model.ProductName)
+                    </dt>
+
+
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.ProductCompany) :  @Html.DisplayFor(model => model.ProductCompany)
+                    </dt>
+
+
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.ProductDescriptioon) : @Html.DisplayFor(model => model.ProductDescriptioon)
+                    </dt>
+
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.ProductColour) :   @Html.DisplayFor(model => model.ProductColour)
+                    </dt>
+
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.ProductPostedDate) :  @Html.DisplayFor(model => model.ProductPostedDate)
+                    </dt>
+
+
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.ProductQuentity) :   @Html.DisplayFor(model => model.ProductQuentity)
+                    </dt>
+
+                    @*<dt>
+                        @Html.DisplayNameFor(model => model.ImageName) :  @Html.DisplayFor(model => model.ImageName)
+                    </dt>*@
+
+
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.ProductPrice) : @Html.DisplayFor(model => model.ProductPrice)
+                    </dt>
+                </dl>
+
+            </div>
+        </div>
+    </div>
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseTwo" aria-expanded="false" aria-controls="flush-collapseTwo">
+                <h3> User Details</h3>
+            </button>
+        </h2>
+        <div id="flush-collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+            <div class="accordion-body">
+                <dl class="dl-horizontal">
+
+
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.Name) :   @Html.DisplayFor(model => model.Name)
+                    </dt>
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.Email) :   @Html.DisplayFor(model => model.Email)
+                    </dt>
+
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.Password) : @Html.DisplayFor(model => model.Password)
+                    </dt>
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.Address) :  @Html.DisplayFor(model => model.Address)
+                    </dt>
+
+
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.Pincode) : @Html.DisplayFor(model => model.Pincode)
+                    </dt>
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.PrimaryMobile) :  @Html.DisplayFor(model => model.PrimaryMobile)
+                    </dt>
+
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.SecondaryMobile) : @Html.DisplayFor(model => model.SecondaryMobile)
+                    </dt>
+
+
+                </dl>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="mt-3" style="text-align:center">
+
+   <a href="@Url.Action("BuyProduct","Home",new {id = Model.ProductId,user = Session["UserLogin"]
+})">Buy Now</a>
+</div>

@@ -1,0 +1,108 @@
+﻿@model IEnumerable<My_New_Ecommerc.Product>
+
+@{
+    ViewBag.Title = "ViewCartProduct";
+    Layout = "~/Views/Shared/_LayoutForUserPannal.cshtml";
+}
+
+<h1 style="text-align:center" class="text-primary mt-3">Your Cart</h1>
+
+
+@if(TempData["Success"] != null)
+{
+
+<h1>@TempData["Success"]</h1>
+}
+
+    @foreach (var item in Model)
+    {
+
+    <div class="card mb-3" style="max-width: 540px;">
+        <div class="row g-0">
+            <div class="col-md-4">
+                @*<img src=" " class="img-fluid rounded-start" alt="...">*@
+                <div class="">
+                    <img src="~/ProductImage/@Html.DisplayFor(modelItem => item.ImageName)" height="180px;" style="width: 180px; flex:auto" class="card-img-top " alt="Image Not Load" />
+                </div>
+            </div>
+            <div class="col-md-8">
+                <div class="card-body">
+                    <h3 class="card-title"> @Html.DisplayFor(modelItem => item.ProductName)  </h3>
+
+                    @*<tr>
+                            <th>
+
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.ProductCompany)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.ProductDescriptioon)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.ProductColour)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.ProductPostedDate)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.ProductQuentity)
+                            </th>
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.ProductPrice)
+                            </th>
+                            <th></th>
+                        </tr>*@
+
+                <tr>
+                    <td>
+                    </td>
+                    <td>
+                        <b>Company</b> : @Html.DisplayFor(modelItem => item.ProductCompany)
+                    </td>
+                    <br />
+
+                    <td>
+                        <b>Description</b> : @Html.DisplayFor(modelItem => item.ProductDescription)
+                    </td>
+                    <br />
+
+                    <td>
+                        <b>Colour</b> : @Html.DisplayFor(modelItem => item.ProductColour)
+                    </td>
+                    @*<td>
+            @Html.DisplayFor(modelItem => item.ProductPostedDate)
+        </td>*@
+                    <br />
+                    <td>
+                        <b>Product Quentity</b> :  @Html.DisplayFor(modelItem => item.ProductQuantity)
+                    </td>
+                    <br />
+
+                    <td>
+                        <b> Price</b> :  @Html.DisplayFor(modelItem => item.ProductPrice)
+                    </td>
+                    <br />
+
+                    <td>
+                        @Html.ActionLink("Buy Now", "", new { id = item.ProductId }, new { @class = "btn btn-outline-primary" })
+
+                        @*@Html.ActionLink("Delete", "", new { id = item.ProductId }, new { @class = "btn btn-outline-primary" })*@
+
+                        @using (Html.BeginForm("DeleteFromCart", "Home", FormMethod.Post))
+                        {
+                            @Html.Hidden("id", item.ProductId)
+                            <input type="submit" value="Delete" class="btn btn-outline-primary"
+                                   onclick="return confirm('Are you sure you want to delete this item?');" />
+                        }
+                    </td>
+
+                </tr>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+
